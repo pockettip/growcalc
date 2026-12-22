@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About GrowCalc — Compound Interest Calculator &amp; Growth Tool</title>
+<meta name="description" content="About GrowCalc: why we built a free compound interest calculator, how monthly contributions, compounding frequency and inflation are handled, and what the presets assume.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://pockettip.github.io/growcalc/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GrowCalc">
+<meta property="og:title" content="About GrowCalc — Compound Interest Calculator">
+<meta property="og:description" content="Why we built a free compound interest and investment growth calculator, how the numbers work, and what the presets assume.">
+<meta property="og:url" content="https://pockettip.github.io/growcalc/about.html">
+<meta property="og:image" content="https://pockettip.github.io/growcalc/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About GrowCalc — Compound Interest Calculator">
+<meta name="twitter:description" content="Why we built a free compound interest and investment growth calculator, how the numbers work, and what the presets assume.">
+<meta name="twitter:image" content="https://pockettip.github.io/growcalc/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='12' y='41' width='9' height='13' rx='2.5' fill='%23818cf8'/%3E%3Crect x='26' y='33' width='9' height='21' rx='2.5' fill='%2334d399'/%3E%3Crect x='40' y='25' width='9' height='29' rx='2.5' fill='%2334d399'/%3E%3Cpath d='M12 31l13-8 8 3.5L50 12' fill='none' stroke='%23818cf8' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 12h8v8' fill='none' stroke='%23818cf8' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- ADSENSE: after approval, paste your AdSense loader script here (remove the comment markers):
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+:root{
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --faint:#94a3b8;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --emerald:#059669;
+  --emerald-dark:#047857;
+  --emerald-soft:#ecfdf5;
+  --emerald-line:#a7f3d0;
+  --indigo:#4f46e5;
+  --indigo-dark:#4338ca;
+  --indigo-soft:#eef2ff;
+  --indigo-line:#c7d2fe;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+  --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "Noto Sans", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--indigo-dark)}
+::selection{background:#c7d2fe;color:#1e1b4b}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 24px}}
+
+/* ---------- Header (same as index) ---------- */
+.site-header{background:#fff;border-top:3px solid var(--emerald);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;flex:0 0 auto}
+.brand-sub{font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:0;padding-left:10px;border-left:1px solid var(--line);line-height:1.2}
+.header-nav{display:flex;align-items:center;gap:18px;font-size:.88rem;font-weight:600}
+.header-nav a{color:var(--ink-2);text-decoration:none;border-radius:6px}
+.header-nav a:hover{color:var(--indigo-dark)}
+@media (max-width:560px){.brand-sub{display:none}.header-nav{gap:14px}}
+
+/* ---------- Document page ---------- */
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px;margin:28px 0 0;max-width:840px}
+@media (min-width:720px){.doc{padding:34px 40px}}
+.doc h1{font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;letter-spacing:-.035em;margin:0 0 6px}
+.doc .meta{color:var(--muted);font-size:.86rem;margin-bottom:20px}
+.doc h2{font-size:1.12rem;font-weight:700;margin:26px 0 8px}
+.doc p,.doc li{color:var(--ink-2);font-size:.95rem;line-height:1.7}
+.doc p + p{margin-top:10px}
+.doc ul{margin:8px 0 0;padding-left:22px}
+.doc li + li{margin-top:6px}
+.doc a{color:var(--indigo-dark);text-underline-offset:2px;overflow-wrap:anywhere}
+.doc p,.doc li{overflow-wrap:break-word}
+.doc code{background:#f1f5f9;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.86em}
+.doc .table-wrap{overflow-x:auto;margin-top:12px}
+.doc table{width:100%;min-width:520px;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.doc th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line-strong);background:#f8fafc;white-space:nowrap}
+.doc th:first-child,.doc td:first-child{text-align:left}
+.doc td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.doc td:first-child{font-weight:600;color:var(--ink)}
+.doc .callout{background:var(--emerald-soft);border:1px solid var(--emerald-line);border-radius:14px;padding:14px 16px;margin:0 0 20px;font-size:.93rem;line-height:1.65;color:#065f46}
+.doc .callout strong{color:#064e3b}
+.doc .cta{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;padding:11px 18px;border-radius:12px;background:var(--emerald);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.doc .cta:hover{background:var(--emerald-dark)}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin:22px 0 0;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--indigo-dark)}
+.back-link:hover{text-decoration:underline}
+
+/* ---------- Footer (same as index) ---------- */
+.site-footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
+.footer-inner{padding:22px 0 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.footer-inner strong{color:var(--ink-2)}
+.footer-note{max-width:600px;line-height:1.55}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600}
+.footer-links a,.footer-tools a{color:var(--ink-2);text-decoration:none;border-radius:6px}
+.footer-links a:hover,.footer-tools a:hover{color:var(--indigo-dark);text-decoration:underline}
+.footer-links a[aria-current="page"]{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="GrowCalc home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#0f172a"/>
+        <rect x="6" y="20.5" width="4.5" height="6.5" rx="1.3" fill="#818cf8"/>
+        <rect x="13" y="16.5" width="4.5" height="10.5" rx="1.3" fill="#34d399"/>
+        <rect x="20" y="12.5" width="4.5" height="14.5" rx="1.3" fill="#34d399"/>
+        <path d="M6 15.5l6.5-4 4 1.75L25 6" fill="none" stroke="#818cf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 6h4v4" fill="none" stroke="#818cf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>GrowCalc</span>
+      <span class="brand-sub">Compound interest calculator</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      <a href="./">Calculator</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="doc">
+      <h1>About GrowCalc</h1>
+      <p class="meta">Free compound interest &amp; investment growth calculator</p>
+
+      <div class="callout">
+        <strong>Why GrowCalc exists:</strong> compound growth is the quiet force behind every long-term goal — and it is almost invisible in a single year. GrowCalc turns a starting amount, a monthly contribution and a return rate into the whole picture: the final balance, the interest that did the heavy lifting, what inflation takes back, and the year-by-year path.
+      </div>
+
+      <p>GrowCalc answers a few everyday questions in one place: <em>If I invest this much now and add this much every month, where will I end up? How much of the final balance is my own money, and how much is interest? What is that number worth in today's money? And how much does compounding frequency or contribution timing actually change?</em> Spreadsheets can do it, but setting one up takes longer than asking the question.</p>
+      <p>So we made a calculator that is quick to use and honest about its assumptions: no account, no sign-up, no paywall, everything runs in your browser.</p>
+
+      <h2>What GrowCalc does</h2>
+      <ul>
+        <li><strong>Initial principal and monthly contribution</strong> — type a number or drag the slider for each.</li>
+        <li><strong>Annual interest rate and time horizon</strong> — from 0% to 30% and from 1 to 50 years.</li>
+        <li><strong>Compounding frequency</strong> — Daily, Monthly, Quarterly or Annually, with the effective annual yield (APY) always shown.</li>
+        <li><strong>Contribution timing</strong> — whether each deposit goes in at the end or the beginning of the month.</li>
+        <li><strong>Adjust for inflation</strong> — shows the <strong>real (inflation-adjusted) value</strong> in today's money, with a configurable inflation rate (2.5% by default).</li>
+        <li><strong>Growth summary</strong> — final balance, total principal contributed, total interest earned, real value and APY.</li>
+        <li><strong>Stacked area chart</strong> — initial principal vs contributions vs compound interest for every year, with a tooltip on hover, tap or the arrow keys.</li>
+        <li><strong>Year-by-year schedule</strong> — an expandable table of starting balance, contributions, interest and ending balance, with <strong>Copy CSV</strong> and <strong>Download CSV</strong>.</li>
+        <li><strong>Five presets</strong> — Emergency Fund, S&amp;P 500 Avg, Balanced Portfolio, Aggressive Growth and Retirement Nest Egg.</li>
+        <li><strong>Four currencies</strong> — US dollar ($), British pound (£), Euro (€) and Korean won (₩).</li>
+        <li><strong>Saved state and shareable link</strong> — your inputs are kept in your browser, and <strong>Copy link</strong> builds a URL that reproduces the same calculation.</li>
+      </ul>
+
+      <a class="cta" href="./">Open the calculator &rarr;</a>
+
+      <h2>How the numbers work</h2>
+      <ul>
+        <li><strong>Monthly equivalent rate:</strong> <code>m = (1 + r ÷ n)^(n ÷ 12) − 1</code>, where <code>r</code> is the annual nominal rate as a decimal and <code>n</code> is the number of compounding periods a year: 365 (daily), 12 (monthly), 4 (quarterly) or 1 (annually). With monthly compounding this is simply <code>r ÷ 12</code>.</li>
+        <li><strong>Each month:</strong> end-of-month contributions use <code>B ← B × (1 + m) + c</code>; beginning-of-month contributions use <code>B ← (B + c) × (1 + m)</code>, so each deposit earns one extra month of interest.</li>
+        <li><strong>Lump-sum check:</strong> with no monthly contributions, the same recurrence equals the textbook formula <code>A = P × (1 + r ÷ n)^(n × t)</code> exactly. For example, $10,000 at 8% compounded monthly for 20 years is $49,268.03.</li>
+        <li><strong>Final balance:</strong> the balance after the last month of the horizon. For the default plan ($10,000 + $300 a month at 8% compounded monthly for 20 years) it is <strong>$225,974.15</strong>.</li>
+        <li><strong>Total principal contributed:</strong> initial principal + all monthly contributions. In the default plan, $10,000 + $72,000 = $82,000.00.</li>
+        <li><strong>Total interest earned:</strong> final balance − total principal contributed = $143,974.15 in the default plan.</li>
+        <li><strong>Real (inflation-adjusted) value:</strong> <code>final balance ÷ (1 + inflation)^years</code>. In the default plan at 2.5% inflation that is $137,905.46 in today's money.</li>
+        <li><strong>Effective annual yield (APY / EAR):</strong> <code>(1 + r ÷ n)^n − 1</code>. An 8% nominal rate compounded monthly has an APY of 8.30%; compounded daily, 8.33%.</li>
+        <li><strong>Year-by-year rows:</strong> starting balance = the previous year's ending balance; contributions = 12 × the monthly contribution; interest = ending balance − starting balance − contributions; ending balance = the balance after that year's last month.</li>
+      </ul>
+
+      <h2>Presets at a glance</h2>
+      <p>Each preset loads a principal, a monthly contribution, a rate and a horizon. The amounts below are in US dollars with monthly compounding and end-of-month contributions; other currencies show the same preset scaled to that currency.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Preset</th><th scope="col">Rate</th><th scope="col">Years</th><th scope="col">Start + monthly</th><th scope="col">Final balance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Emergency Fund (HYSA)</td><td>4.5%</td><td>3</td><td>$2,000 + $200</td><td>$9,981.71</td></tr>
+            <tr><td>S&amp;P 500 Avg</td><td>8%</td><td>20</td><td>$10,000 + $300</td><td>$225,974.15</td></tr>
+            <tr><td>Balanced Portfolio</td><td>6.5%</td><td>15</td><td>$10,000 + $250</td><td>$102,328.20</td></tr>
+            <tr><td>Aggressive Growth</td><td>10%</td><td>25</td><td>$5,000 + $300</td><td>$458,334.75</td></tr>
+            <tr><td>Retirement Nest Egg</td><td>7%</td><td>30</td><td>$25,000 + $500</td><td>$812,897.93</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are round, long-run reference rates — not predictions. Savings accounts change their rates, and market returns vary widely from year to year; a single year can be far above or below the average. Historically the S&amp;P 500 has returned roughly 10% a year before inflation and about 7% after it, but past performance does not guarantee future results.</p>
+
+      <h2>Assumptions worth knowing</h2>
+      <p>GrowCalc projects a constant nominal rate with no fees, fund expense ratios, trading costs or taxes, and it assumes contributions are made every month without fail. For daily, quarterly or annual compounding with monthly deposits, each month grows at the monthly-equivalent rate described above — the standard convention for comparing compounding schedules. Inflation is applied to the final balance as a single purchasing-power adjustment (<code>(1 + i)^t</code>) and does not change the nominal projection. Currency switching uses indicative exchange rates (1 USD ≈ £0.79 · €0.92 · ₩1,380) to keep the numbers realistic and is not a live market quote, so edit the amounts to match your own plan.</p>
+
+      <h2>Part of the pockettip toolkit</h2>
+      <p>GrowCalc is the third of a small family of free, single-page money calculators. <a href="https://pockettip.github.io/subcalc/" rel="noopener">SubCalc</a> shows what your subscriptions really cost over 1, 5 and 10 years, and <a href="https://pockettip.github.io/paycalc/" rel="noopener">PayCalc</a> converts a salary between annual, monthly, biweekly, weekly, daily and hourly pay — with overtime and paid-leave adjustments. Together they cover the three sides of a personal budget: what comes in, what leaks out, and what grows.</p>
+
+      <h2>Privacy by design</h2>
+      <p>GrowCalc has no accounts and does not send your figures anywhere. Your entries, currency, compounding settings and inflation option are saved only in your own browser's localStorage (key <code>growcalc.v1</code>) so they survive a refresh; the Reset button or clearing your browser data removes them. A shareable link puts your numbers in the URL itself — nothing is stored on a server. Read the <a href="./privacy.html">Privacy Policy</a> for how local storage, hosting and (if enabled) advertising cookies are handled.</p>
+
+      <h2>Free to use</h2>
+      <p>GrowCalc is completely free — no sign-up, no paywall, no trial. The site may be supported by advertising so the tool can stay free for everyone.</p>
+
+      <h2>Contact</h2>
+      <p>Found a bug, spotted a calculation that looks off, or have an idea for a feature? Please open an issue on the project's public issue tracker: <a href="https://github.com/pockettip/growcalc/issues" rel="noopener">github.com/pockettip/growcalc/issues</a>.</p>
+
+      <a class="back-link" href="./">&larr; Back to the GrowCalc calculator</a>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-note"><strong>GrowCalc</strong> — free compound interest &amp; investment growth calculator. Runs entirely in your browser; no account and no tracking.</p>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="./about.html" aria-current="page">About</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+    <p class="footer-tools">More free tools: <a href="https://pockettip.github.io/subcalc/" rel="noopener">SubCalc</a> · <a href="https://pockettip.github.io/paycalc/" rel="noopener">PayCalc</a></p>
+    <p>For estimates only, not investment, tax or financial advice. © 2026 GrowCalc</p>
+  </div>
+</footer>
+
+</body>
+</html>

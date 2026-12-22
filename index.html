@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     GrowCalc — Free Compound Interest & Investment Growth Calculator
+     Single-file static utility. No external fonts, CDNs or trackers.
+     Built as webtool #3 for the pockettip brand (English-market utility).
+     ============================================================ -->
+
+<title>Compound Interest Calculator — Investment Growth | GrowCalc</title>
+<meta name="description" content="See how your savings grow: enter a starting amount, monthly contribution and rate to see your final balance, interest, real value and APY. Free, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+
+<!-- SEO / social: URLs set for GitHub Pages deploy at https://pockettip.github.io/growcalc/ -->
+<link rel="canonical" href="https://pockettip.github.io/growcalc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GrowCalc">
+<meta property="og:title" content="GrowCalc — Compound Interest &amp; Investment Growth Calculator">
+<meta property="og:description" content="Enter a starting amount, monthly contribution and annual rate — see your final balance, total interest, inflation-adjusted value and APY, year by year.">
+<meta property="og:url" content="https://pockettip.github.io/growcalc/">
+<meta property="og:image" content="https://pockettip.github.io/growcalc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GrowCalc — compound interest and investment growth calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GrowCalc — Compound Interest &amp; Investment Growth Calculator">
+<meta name="twitter:description" content="Enter a starting amount, monthly contribution and annual rate — see your final balance, total interest, inflation-adjusted value and APY, year by year.">
+<meta name="twitter:image" content="https://pockettip.github.io/growcalc/og-image.png">
+<meta name="twitter:image:alt" content="GrowCalc — compound interest calculator">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='12' y='41' width='9' height='13' rx='2.5' fill='%23818cf8'/%3E%3Crect x='26' y='33' width='9' height='21' rx='2.5' fill='%2334d399'/%3E%3Crect x='40' y='25' width='9' height='29' rx='2.5' fill='%2334d399'/%3E%3Cpath d='M12 31l13-8 8 3.5L50 12' fill='none' stroke='%23818cf8' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 12h8v8' fill='none' stroke='%23818cf8' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- ADSENSE: after approval, paste your AdSense loader script here (remove the comment markers):
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "GrowCalc",
+      "url": "https://pockettip.github.io/growcalc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Works in any modern browser with JavaScript enabled",
+      "description": "Free compound interest and investment growth calculator with monthly contributions, daily to annual compounding, an inflation-adjusted real value, APY, a year-by-year chart and an exportable schedule.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Compound interest calculator with initial principal, monthly contributions and sliders",
+        "Compounding frequency: daily, monthly, quarterly or annually",
+        "Contribution timing: end or beginning of each month",
+        "Inflation-adjusted (real) value with a configurable inflation rate",
+        "Effective annual yield (APY / EAR)",
+        "Five one-click presets: Emergency Fund, S&P 500 Avg, Balanced Portfolio, Aggressive Growth, Retirement Nest Egg",
+        "Year-by-year stacked area chart with tooltips and a downloadable CSV schedule",
+        "Supports USD, GBP, EUR and KRW",
+        "Saves settings in the browser with localStorage and builds shareable links"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does GrowCalc calculate compound interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GrowCalc starts with your initial principal and adds your monthly contribution at the end (or beginning) of every month. Each month the balance grows by the monthly equivalent of your annual rate: m = (1 + r ÷ n)^(n ÷ 12) − 1, where n is how many times a year interest compounds (365 for daily, 12 for monthly, 4 for quarterly, 1 for annually). With monthly compounding that is simply the annual rate ÷ 12. For a single lump sum this gives the classic formula A = P(1 + r/n)^(nt): $10,000 at 8% compounded monthly for 20 years becomes $49,268.03. Add $300 a month on top and the same 20 years end at $225,974.15, of which $143,974.15 is interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between end-of-month and beginning-of-month contributions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contributions at the beginning of each month are invested one month earlier, so every deposit earns one extra month of interest. The difference is small at first and grows over time. With $500 a month at 6% compounded monthly for 10 years, end-of-month deposits finish at $81,939.67 and beginning-of-month deposits at $82,349.37 — about $409.70 more, for the same $60,000 paid in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much difference does compounding frequency make?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "More frequent compounding earns a little more because interest starts earning interest sooner. On $10,000 at an 8% annual rate with no contributions for 10 years, daily compounding gives $22,253.46 (APY 8.33%), monthly gives $22,196.40 (APY 8.30%), quarterly gives $22,080.40 (APY 8.24%) and annual compounding gives $21,589.25 (APY 8.00%). The nominal rate is the same 8% in every case — only how often it is added to the balance changes. Real accounts also charge fees, which are not included here."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Real (Inflation-Adjusted) Value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is what your final balance would be worth in today's money: the final balance divided by (1 + inflation)^years. Turn on Adjust for inflation (2.5% by default) to see it. With $10,000 and $300 a month at 8% for 20 years, the final balance is $225,974.15, but at 2.5% inflation that buys only about $137,905.46 of today's goods and services. Showing the real value keeps a long projection honest: a number that looks large in 20 years may be worth much less in purchasing power."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Effective Annual Yield (APY / EAR)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "APY (also called EAR, effective annual rate) is the actual return you earn in one year once compounding is included: (1 + r ÷ n)^n − 1. An 8% nominal rate compounded monthly has an APY of 8.30%, daily compounding raises it to 8.33%, and annual compounding leaves it at 8.00%. It is the fairest number to compare savings accounts or bond yields quoted with different compounding schedules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which rate should I use, and are the presets realistic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The presets are round, long-run reference points, not predictions: Emergency Fund uses 4.5% (a high-yield savings account), S&P 500 Avg 8%, Balanced Portfolio 6.5%, Aggressive Growth 10% and Retirement Nest Egg 7% over 30 years. Historically the S&P 500 has returned roughly 10% a year before inflation and about 7% after it, but returns vary widely from year to year and past performance does not guarantee future results. GrowCalc also ignores fees, fund expenses and taxes, which can noticeably reduce real returns. To see what you could invest each month, our sister tool PayCalc (https://pockettip.github.io/paycalc/) turns a salary into an hourly rate, and SubCalc (https://pockettip.github.io/subcalc/) shows how small subscriptions add up over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data saved, and can I share my calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — both stay on your device. Your inputs are saved in your browser's localStorage (key growcalc.v1) so they are still there when you return, and nothing is uploaded. Copy link builds a URL with your numbers in the query string, so anyone you send it to sees the same calculation. Reset restores the defaults and clears the saved values. GrowCalc runs entirely in your browser with no account and no trackers."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --faint:#94a3b8;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --emerald:#059669;
+  --emerald-dark:#047857;
+  --emerald-soft:#ecfdf5;
+  --emerald-line:#a7f3d0;
+  --indigo:#4f46e5;
+  --indigo-dark:#4338ca;
+  --indigo-soft:#eef2ff;
+  --indigo-line:#c7d2fe;
+  --danger:#dc2626;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+  --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "Noto Sans", sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--indigo-dark)}
+::selection{background:#c7d2fe;color:#1e1b4b}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none}
+.skip-link:focus{left:12px}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 24px}}
+
+/* ---------- Header ---------- */
+.site-header{background:#fff;border-top:3px solid var(--emerald);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;flex:0 0 auto}
+.brand-sub{font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:0;padding-left:10px;border-left:1px solid var(--line);line-height:1.2}
+.header-nav{display:flex;align-items:center;gap:18px;font-size:.88rem;font-weight:600}
+.header-nav a{color:var(--ink-2);text-decoration:none;border-radius:6px}
+.header-nav a:hover{color:var(--indigo-dark)}
+@media (max-width:560px){.brand-sub{display:none}.header-nav{gap:14px}}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 0 20px;max-width:800px}
+.hero h1{font-size:clamp(1.85rem,5vw,2.7rem);font-weight:800;letter-spacing:-.035em;margin:0 0 12px}
+.hero h1 .hl{color:var(--emerald-dark)}
+.hero .lede{font-size:1.05rem;color:var(--ink-2);max-width:680px;line-height:1.6}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;font-size:.85rem;color:var(--muted);font-weight:500}
+.trust li{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:15px;height:15px;color:var(--emerald);flex:0 0 auto}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;scroll-margin-top:12px}
+@media (min-width:960px){
+  .layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px}
+}
+@media (min-width:960px) and (min-height:900px){
+  .dashboard{position:sticky;top:16px}
+}
+
+/* ---------- Panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px;min-width:0}
+@media (min-width:720px){.panel{padding:22px}}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{font-size:1.12rem;margin:0;font-weight:700}
+
+.section-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}
+.section-label:first-of-type{margin-top:0}
+.section-label h3{font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
+.count{font-size:.78rem;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.text-btn{border:0;background:none;padding:2px 6px;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;border-radius:6px}
+.text-btn:hover{color:var(--indigo-dark);background:var(--indigo-soft)}
+.text-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.text-btn.is-share{color:var(--indigo-dark)}
+.text-btn.is-share:hover{background:var(--indigo-soft)}
+.text-btn.is-ok{color:var(--emerald-dark)}
+.text-btn.is-ok:hover{background:var(--emerald-soft);color:var(--emerald-dark)}
+
+.divider{height:1px;background:var(--line);margin:18px 0 0}
+
+/* ---------- Segmented controls ---------- */
+.seg{display:inline-flex;align-items:center;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 9px;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;line-height:1.2;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.14), 0 0 0 1px rgba(15,23,42,.04)}
+.seg button:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.currency-seg button{font-size:.92rem;padding:6px 10px;min-width:36px}
+
+/* ---------- Presets ---------- */
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.presets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.preset{display:flex;align-items:flex-start;gap:7px;text-align:left;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:12px;padding:8px 9px;cursor:pointer;line-height:1.22;min-width:0;transition:background .15s,border-color .15s,color .15s}
+.preset:hover{border-color:var(--faint);background:#f8fafc}
+.preset:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.preset .preset-ic{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;border-radius:50%;background:#f1f5f9;color:#475569;flex:0 0 auto;margin-top:1px}
+.preset .preset-ic svg{width:12px;height:12px}
+.preset-body{display:flex;flex-direction:column;gap:1px;min-width:0}
+.preset-name{font-size:.76rem;font-weight:700;letter-spacing:-.01em}
+.preset-meta{font-size:.7rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.preset.is-active{border-color:var(--emerald-line);background:var(--emerald-soft);color:#065f46}
+.preset.is-active .preset-ic{background:var(--emerald);color:#fff}
+.preset.is-active .preset-meta{color:#047857}
+.preset.is-active:hover{background:#d1fae5;border-color:#6ee7b7}
+
+/* ---------- Fields + sliders ---------- */
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+.field-label{display:block;font-size:.78rem;font-weight:700;color:var(--ink-2);margin:0 0 5px 2px;line-height:1.25}
+.field-wrap{display:flex;align-items:center;background:#fff;border:1px solid var(--line-strong);border-radius:11px;padding:0 10px;transition:border-color .15s,box-shadow .15s,background .15s}
+.field-wrap:hover{border-color:var(--faint)}
+.field-wrap:focus-within{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.field-wrap .pre{color:var(--muted);font-size:.9rem;font-weight:700;flex:0 0 auto;line-height:1}
+.field-wrap .unit{color:var(--muted);font-size:.78rem;font-weight:600;flex:0 0 auto;line-height:1}
+.amt-input{border:0;outline:none;background:transparent;width:100%;min-width:0;padding:10px 0;font-size:1rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.field-wrap .pre + .amt-input{padding-left:5px}
+
+.slider{-webkit-appearance:none;appearance:none;display:block;width:100%;height:22px;margin:4px 0 0;padding:0;background:transparent;cursor:pointer}
+.slider::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right, var(--emerald) 0%, var(--emerald) var(--p,0%), #e2e8f0 var(--p,0%), #e2e8f0 100%)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--emerald);box-shadow:0 1px 2px rgba(15,23,42,.22);margin-top:-5px}
+.slider::-moz-range-track{height:6px;border-radius:999px;background:#e2e8f0}
+.slider::-moz-range-progress{height:6px;border-radius:999px;background:var(--emerald)}
+.slider::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--emerald);box-shadow:0 1px 2px rgba(15,23,42,.22)}
+.slider:hover::-webkit-slider-thumb{border-color:var(--emerald-dark)}
+.slider:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:999px}
+
+/* ---------- Compounding / timing ---------- */
+.setup-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.setup-block{min-width:0}
+.setting-label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin-bottom:0;line-height:1.3}
+.freq-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:100%;margin-top:6px}
+@media (min-width:560px){.freq-seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.freq-seg button{padding:8px 6px}
+.timing-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:100%;margin-top:6px}
+.timing-seg button{padding:8px 8px}
+.freq-note{font-size:.78rem;color:var(--muted);line-height:1.55;margin-top:8px}
+.freq-note strong{color:var(--ink-2);font-weight:600}
+
+.toggle-row{margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.switch{display:flex;align-items:flex-start;gap:10px;cursor:pointer;position:relative}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.switch-track{position:relative;flex:0 0 auto;width:40px;height:24px;border-radius:999px;background:#cbd5e1;transition:background .15s;margin-top:1px}
+.switch-track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform .15s}
+.switch input:checked + .switch-track{background:var(--emerald)}
+.switch input:checked + .switch-track::after{transform:translateX(16px)}
+.switch input:focus-visible + .switch-track{outline:2px solid var(--indigo);outline-offset:2px}
+.switch-text{display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.4;min-width:0}
+.switch-text strong{font-weight:600;color:var(--ink)}
+.switch-text small{color:var(--muted);font-size:.77rem;line-height:1.45}
+#inflation-grid{margin-top:12px}
+
+/* ---------- Dashboard ---------- */
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin-bottom:12px}
+.dashboard h2{font-size:1.12rem;margin:0;font-weight:700}
+.dash-badge{font-size:.75rem;font-weight:600;color:var(--ink-2);background:#f1f5f9;border-radius:999px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.total-block{padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.m-label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.m-value{display:block;font-size:clamp(2.2rem,7vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.m-value.is-long{font-size:clamp(1.5rem,5vw,2.05rem)}
+.m-sub{display:block;margin-top:4px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.m-sub strong{color:var(--ink-2);font-weight:600}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stat-label{display:block;font-size:.75rem;color:var(--muted);font-weight:600;line-height:1.3}
+.stat strong{display:block;font-size:clamp(1.02rem,4.4vw,1.2rem);font-weight:700;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat strong.is-long{font-size:clamp(.84rem,3.5vw,1rem)}
+.stat strong.is-real{color:var(--indigo-dark)}
+.stat-note{display:block;font-size:.71rem;color:var(--muted);margin-top:2px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+.chart-block{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.chart-block h3{font-size:.98rem;font-weight:700;margin:0}
+.chart-hint{font-size:.72rem;color:var(--muted);font-weight:500}
+.chart-wrap{position:relative;margin-top:6px;border-radius:10px;outline-offset:2px}
+.chart-wrap:focus-visible{outline:2px solid var(--indigo)}
+#chart{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.chart-tip{position:absolute;top:2px;left:0;z-index:3;min-width:172px;max-width:224px;background:#fff;border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.16);padding:8px 10px;font-size:.75rem;line-height:1.45;pointer-events:none;font-variant-numeric:tabular-nums}
+.tip-head{font-weight:700;color:var(--ink);font-size:.79rem;margin-bottom:4px}
+.tip-row{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.tip-row strong{color:var(--ink);font-weight:700}
+.tip-row.is-real{border-top:1px dashed var(--line-strong);margin-top:4px;padding-top:4px}
+.tip-row.is-real span:last-child{color:var(--indigo-dark);font-weight:600}
+
+.legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.legend-item{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:8px;font-size:.85rem}
+.legend-dot{width:9px;height:9px;border-radius:50%}
+.legend-name{color:var(--ink-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend-pct{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.legend-amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fineprint{font-size:.72rem;color:var(--muted);line-height:1.45;margin-top:10px}
+
+/* ---------- Schedule ---------- */
+.schedule{margin-top:18px;scroll-margin-top:12px}
+.sched-actions{display:flex;flex-wrap:wrap;gap:6px}
+.btn-ghost{border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);border-radius:9px;padding:6px 10px;font-size:.78rem;font-weight:600;cursor:pointer;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.btn-ghost:hover{border-color:var(--faint);background:#f8fafc;color:var(--ink)}
+.btn-ghost.is-ok{border-color:var(--emerald-line);background:var(--emerald-soft);color:#065f46}
+.btn-soft{border:1px solid var(--emerald-line);background:var(--emerald-soft);color:#065f46;border-radius:9px;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;line-height:1.2;transition:background .15s}
+.btn-soft:hover{background:#d1fae5}
+.btn-ghost:focus-visible,.btn-soft:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.sched-hint{font-size:.8rem;color:var(--muted);line-height:1.55}
+.table-wrap{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+.sched-table{width:100%;min-width:520px;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+.sched-table th{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;text-align:right;padding:9px 12px;border-bottom:1px solid var(--line-strong);background:#f8fafc;white-space:nowrap}
+.sched-table th:first-child,.sched-table td:first-child{text-align:left}
+.sched-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.sched-table tbody tr:nth-child(even) td{background:#fafbfd}
+.sched-table td:first-child{color:var(--ink);font-weight:700}
+.sched-table tfoot td{font-weight:700;color:var(--ink);border-top:1px solid var(--line-strong);border-bottom:0;background:#ecfdf5}
+@media (max-width:480px){
+  .sched-table th{padding:8px 9px}
+  .sched-table td{padding:7px 9px}
+}
+
+/* ---------- FAQ ---------- */
+.faq{margin:36px auto 0;max-width:840px;scroll-margin-top:12px}
+.faq h2{font-size:1.4rem;font-weight:800;letter-spacing:-.025em;margin:0 0 4px}
+.faq-sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;font-weight:600;font-size:.96rem;color:var(--ink);line-height:1.4;border-radius:14px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .2s ease;margin-right:4px}
+.faq-item[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq-item summary:hover{color:var(--indigo-dark)}
+.faq-item summary:focus-visible{outline:2px solid var(--indigo);outline-offset:-2px}
+.faq-item p{padding:0 16px 15px;color:var(--ink-2);font-size:.92rem;line-height:1.65;overflow-wrap:break-word}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
+.footer-inner{padding:22px 0 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.footer-inner strong{color:var(--ink-2)}
+.footer-note{max-width:600px;line-height:1.55}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600}
+.footer-links a,.footer-tools a{color:var(--ink-2);text-decoration:none;border-radius:6px}
+.footer-links a:hover,.footer-tools a:hover{color:var(--indigo-dark);text-decoration:underline}
+.footer-tools{font-variant-numeric:tabular-nums}
+
+/* ---------- Ad slots (hidden until you enable them) ---------- */
+.ad-slot{margin:26px auto 0;max-width:970px;min-height:90px;border-radius:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="GrowCalc home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#0f172a"/>
+        <rect x="6" y="20.5" width="4.5" height="6.5" rx="1.3" fill="#818cf8"/>
+        <rect x="13" y="16.5" width="4.5" height="10.5" rx="1.3" fill="#34d399"/>
+        <rect x="20" y="12.5" width="4.5" height="14.5" rx="1.3" fill="#34d399"/>
+        <path d="M6 15.5l6.5-4 4 1.75L25 6" fill="none" stroke="#818cf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 6h4v4" fill="none" stroke="#818cf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>GrowCalc</span>
+      <span class="brand-sub">Compound interest calculator</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Watch your money <span class="hl">grow</span>.</h1>
+      <p class="lede">Enter a starting amount, a monthly contribution and an annual return. GrowCalc shows your final balance, what inflation leaves you, and exactly how compound interest builds year by year.</p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>100% free</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No account needed</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Your data never leaves this device</li>
+      </ul>
+    </section>
+
+    <noscript>
+      <p class="freq-note" style="max-width:720px;margin:-6px 0 18px;font-size:.9rem">GrowCalc needs JavaScript enabled to calculate your investment growth as you type. The FAQ below explains how the calculator works.</p>
+    </noscript>
+
+    <div class="layout" id="calculator">
+
+      <!-- ================= INPUTS ================= -->
+      <section class="panel inputs" aria-labelledby="inputs-title">
+        <div class="panel-head">
+          <h2 id="inputs-title">Your plan</h2>
+          <div class="seg currency-seg" id="currency-seg" role="group" aria-label="Display currency">
+            <button type="button" data-currency="USD" aria-pressed="true" title="US Dollar (USD)" aria-label="US Dollar">$</button>
+            <button type="button" data-currency="GBP" aria-pressed="false" title="British Pound (GBP)" aria-label="British Pound">£</button>
+            <button type="button" data-currency="EUR" aria-pressed="false" title="Euro (EUR)" aria-label="Euro">€</button>
+            <button type="button" data-currency="KRW" aria-pressed="false" title="Korean Won (KRW)" aria-label="Korean Won">₩</button>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <h3 id="presets-title">Quick presets</h3>
+          <span class="label-actions">
+            <button type="button" class="text-btn is-share" id="share-btn" title="Copy a link with these numbers">Copy link</button>
+            <button type="button" class="text-btn" id="reset-btn" title="Reset all fields to the defaults">Reset</button>
+          </span>
+        </div>
+        <div class="presets" id="presets" role="group" aria-labelledby="presets-title"></div>
+
+        <div class="section-label">
+          <h3 id="details-title">Investment details</h3>
+          <span class="count" id="details-count">20 yr · 240 months</span>
+        </div>
+        <div class="field-grid" role="group" aria-labelledby="details-title">
+          <div class="field" data-field="principal">
+            <label class="field-label" for="f-principal">Initial principal</label>
+            <div class="field-wrap"><span class="pre" data-cur-symbol>$</span><input class="amt-input" id="f-principal" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+            <input class="slider" id="sl-principal" type="range" min="0" max="100000" step="500" value="10000" aria-label="Initial principal slider">
+          </div>
+          <div class="field" data-field="monthly">
+            <label class="field-label" for="f-monthly">Monthly contribution</label>
+            <div class="field-wrap"><span class="pre" data-cur-symbol>$</span><input class="amt-input" id="f-monthly" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+            <input class="slider" id="sl-monthly" type="range" min="0" max="5000" step="25" value="300" aria-label="Monthly contribution slider">
+          </div>
+          <div class="field" data-field="rate">
+            <label class="field-label" for="f-rate">Annual interest rate</label>
+            <div class="field-wrap"><input class="amt-input" id="f-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"><span class="unit">%</span></div>
+            <input class="slider" id="sl-rate" type="range" min="0" max="15" step="0.1" value="8" aria-label="Annual interest rate slider">
+          </div>
+          <div class="field" data-field="years">
+            <label class="field-label" for="f-years">Time horizon</label>
+            <div class="field-wrap"><input class="amt-input" id="f-years" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="1"><span class="unit">yr</span></div>
+            <input class="slider" id="sl-years" type="range" min="1" max="50" step="1" value="20" aria-label="Time horizon slider, in years">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-label">
+          <h3 id="setup-title">Compounding &amp; contributions</h3>
+        </div>
+        <div class="setup-grid">
+          <div class="setup-block">
+            <span class="setting-label" id="freq-label">Compounding frequency</span>
+            <div class="seg freq-seg" id="freq-seg" role="group" aria-labelledby="freq-label">
+              <button type="button" data-freq="daily" aria-pressed="false">Daily</button>
+              <button type="button" data-freq="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" data-freq="quarterly" aria-pressed="false">Quarterly</button>
+              <button type="button" data-freq="annually" aria-pressed="false">Annually</button>
+            </div>
+            <p class="freq-note" id="freq-note">Monthly compounding — 8% ÷ 12 = <strong>0.6667%</strong> a month. Effective annual yield: <strong>8.30%</strong>.</p>
+          </div>
+          <div class="setup-block">
+            <span class="setting-label" id="timing-label">Contribution timing</span>
+            <div class="seg timing-seg" id="timing-seg" role="group" aria-labelledby="timing-label">
+              <button type="button" data-timing="end" aria-pressed="true">End of month</button>
+              <button type="button" data-timing="beginning" aria-pressed="false">Beginning of month</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch" for="s-inflation">
+            <input type="checkbox" id="s-inflation" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">
+              <strong>Adjust for inflation</strong>
+              <small>Show what your final balance is worth in today's money.</small>
+            </span>
+          </label>
+        </div>
+        <div class="field-grid" id="inflation-grid">
+          <div class="field" data-field="inflation">
+            <label class="field-label" for="f-inflation">Inflation rate</label>
+            <div class="field-wrap"><input class="amt-input" id="f-inflation" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="2.5"><span class="unit">%</span></div>
+            <input class="slider" id="sl-inflation" type="range" min="0" max="10" step="0.1" value="2.5" aria-label="Inflation rate slider">
+          </div>
+        </div>
+        <p class="freq-note" id="inflation-note">Real value = final balance ÷ (1 + inflation)<sup>years</sup> — what that future balance buys at today's prices.</p>
+      </section>
+
+      <!-- ================= DASHBOARD ================= -->
+      <aside class="panel dashboard" id="summary" aria-labelledby="summary-title">
+        <div class="dash-head">
+          <h2 id="summary-title">Growth summary</h2>
+          <span class="dash-badge" id="dash-badge">USD · Monthly · 20 yr</span>
+        </div>
+
+        <div class="total-block">
+          <span class="m-label" id="final-label">Final balance</span>
+          <span class="m-value" id="final-balance" aria-labelledby="final-label">$225,974.15</span>
+          <span class="m-sub" id="final-sub">After 20 years · $10,000.00 initial + $300.00/mo</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">Total principal contributed</span>
+            <strong id="stat-principal">$82,000.00</strong>
+            <span class="stat-note" id="stat-principal-note">$10,000.00 initial + $72,000.00 contributions</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total interest earned</span>
+            <strong id="stat-interest">$143,974.15</strong>
+            <span class="stat-note" id="stat-interest-note">63.7% of the final balance</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Real (inflation-adjusted) value</span>
+            <strong id="stat-real" class="is-real">$137,905.46</strong>
+            <span class="stat-note" id="stat-real-note">at 2.5% inflation · today's money</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Effective annual yield (APY)</span>
+            <strong id="stat-apy">8.30%</strong>
+            <span class="stat-note" id="stat-apy-note">8% nominal · compounded monthly</span>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <div class="block-head">
+            <h3 id="chart-title">Balance by year</h3>
+            <span class="chart-hint">Hover, tap or use arrow keys</span>
+          </div>
+          <div class="chart-wrap" id="chart-wrap" tabindex="0" role="group" aria-label="Stacked area chart of your balance by year — initial principal, contributions and compound interest. Use the left and right arrow keys to inspect each year.">
+            <svg id="chart" role="img" aria-hidden="true" focusable="false" viewBox="0 0 440 240"></svg>
+            <div class="chart-tip" id="chart-tip" hidden></div>
+          </div>
+          <ul class="legend chart-legend">
+            <li class="legend-item">
+              <span class="legend-dot" style="background:#94a3b8"></span>
+              <span class="legend-name">Initial principal</span>
+              <span class="legend-pct" id="lg-init-pct">4.4%</span>
+              <span class="legend-amt" id="lg-init-amt">$10,000.00</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-dot" style="background:#34d399"></span>
+              <span class="legend-name">Contributions</span>
+              <span class="legend-pct" id="lg-con-pct">31.9%</span>
+              <span class="legend-amt" id="lg-con-amt">$72,000.00</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-dot" style="background:#6366f1"></span>
+              <span class="legend-name">Compound interest</span>
+              <span class="legend-pct" id="lg-int-pct">63.7%</span>
+              <span class="legend-amt" id="lg-int-amt">$143,974.15</span>
+            </li>
+          </ul>
+          <p class="fineprint">Projection only — compound interest math on the numbers you enter. Excludes fees, fund expenses and taxes; not investment advice.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ================= YEAR-BY-YEAR SCHEDULE ================= -->
+    <section class="panel schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="panel-head">
+        <h2 id="schedule-title">Year-by-year schedule</h2>
+        <div class="sched-actions">
+          <button type="button" class="btn-ghost" id="csv-copy-btn" title="Copy the full schedule as CSV text">Copy CSV</button>
+          <button type="button" class="btn-ghost" id="csv-dl-btn" title="Download the schedule as a .csv file">Download CSV</button>
+          <button type="button" class="btn-soft" id="sched-toggle" aria-expanded="false" aria-controls="sched-body">Show table</button>
+        </div>
+      </div>
+      <p class="sched-hint" id="sched-hint">Year 1 to 20 — starting balance, contributions, interest earned and ending balance for every year. Copy or download the whole table as CSV at any time.</p>
+      <div id="sched-body" hidden>
+        <div class="table-wrap">
+          <table class="sched-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Starting</th>
+                <th scope="col">Contributions</th>
+                <th scope="col">Interest</th>
+                <th scope="col">Ending balance</th>
+              </tr>
+            </thead>
+            <tbody id="sched-tbody"></tbody>
+            <tfoot id="sched-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ADSENSE SLOT — after calculator (responsive / leaderboard)
+         Ads are disabled by default. After AdSense approval:
+           1) Add your AdSense loader script once in <head> (see comment there).
+           2) Remove the "hidden" attribute from this div.
+           3) Uncomment the <ins> tag and replace data-ad-client / data-ad-slot.
+         ============================================================ -->
+    <div class="ad-slot" id="ad-after-calculator" hidden>
+      <!--
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p class="faq-sub">How GrowCalc compounds your money, handles contributions and inflation, and what happens to your data.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does GrowCalc calculate compound interest?</summary>
+          <p>GrowCalc starts with your initial principal and adds your monthly contribution at the end (or beginning) of every month. Each month the balance grows by the monthly equivalent of your annual rate: m = (1 + r ÷ n)^(n ÷ 12) − 1, where n is how many times a year interest compounds (365 for daily, 12 for monthly, 4 for quarterly, 1 for annually). With monthly compounding that is simply the annual rate ÷ 12. For a single lump sum this gives the classic formula A = P(1 + r/n)^(nt): $10,000 at 8% compounded monthly for 20 years becomes $49,268.03. Add $300 a month on top and the same 20 years end at $225,974.15, of which $143,974.15 is interest.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between end-of-month and beginning-of-month contributions?</summary>
+          <p>Contributions at the beginning of each month are invested one month earlier, so every deposit earns one extra month of interest. The difference is small at first and grows over time. With $500 a month at 6% compounded monthly for 10 years, end-of-month deposits finish at $81,939.67 and beginning-of-month deposits at $82,349.37 — about $409.70 more, for the same $60,000 paid in.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much difference does compounding frequency make?</summary>
+          <p>More frequent compounding earns a little more because interest starts earning interest sooner. On $10,000 at an 8% annual rate with no contributions for 10 years, daily compounding gives $22,253.46 (APY 8.33%), monthly gives $22,196.40 (APY 8.30%), quarterly gives $22,080.40 (APY 8.24%) and annual compounding gives $21,589.25 (APY 8.00%). The nominal rate is the same 8% in every case — only how often it is added to the balance changes. Real accounts also charge fees, which are not included here.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the Real (Inflation-Adjusted) Value?</summary>
+          <p>It is what your final balance would be worth in today's money: the final balance divided by (1 + inflation)^years. Turn on Adjust for inflation (2.5% by default) to see it. With $10,000 and $300 a month at 8% for 20 years, the final balance is $225,974.15, but at 2.5% inflation that buys only about $137,905.46 of today's goods and services. Showing the real value keeps a long projection honest: a number that looks large in 20 years may be worth much less in purchasing power.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the Effective Annual Yield (APY / EAR)?</summary>
+          <p>APY (also called EAR, effective annual rate) is the actual return you earn in one year once compounding is included: (1 + r ÷ n)^n − 1. An 8% nominal rate compounded monthly has an APY of 8.30%, daily compounding raises it to 8.33%, and annual compounding leaves it at 8.00%. It is the fairest number to compare savings accounts or bond yields quoted with different compounding schedules.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which rate should I use, and are the presets realistic?</summary>
+          <p>The presets are round, long-run reference points, not predictions: Emergency Fund uses 4.5% (a high-yield savings account), S&amp;P 500 Avg 8%, Balanced Portfolio 6.5%, Aggressive Growth 10% and Retirement Nest Egg 7% over 30 years. Historically the S&amp;P 500 has returned roughly 10% a year before inflation and about 7% after it, but returns vary widely from year to year and past performance does not guarantee future results. GrowCalc also ignores fees, fund expenses and taxes, which can noticeably reduce real returns. To see what you could invest each month, our sister tool PayCalc (<a href="https://pockettip.github.io/paycalc/" rel="noopener">https://pockettip.github.io/paycalc/</a>) turns a salary into an hourly rate, and SubCalc (<a href="https://pockettip.github.io/subcalc/" rel="noopener">https://pockettip.github.io/subcalc/</a>) shows how small subscriptions add up over time.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data saved, and can I share my calculation?</summary>
+          <p>Yes — both stay on your device. Your inputs are saved in your browser's localStorage (key growcalc.v1) so they are still there when you return, and nothing is uploaded. Copy link builds a URL with your numbers in the query string, so anyone you send it to sees the same calculation. Reset restores the defaults and clears the saved values. GrowCalc runs entirely in your browser with no account and no trackers.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ADSENSE SLOT — before footer (display / in-article)
+         Same 3 steps as the slot above. Keep hidden until ads are approved.
+         ============================================================ -->
+    <div class="ad-slot" id="ad-before-footer" hidden>
+      <!--
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-note"><strong>GrowCalc</strong> — free compound interest &amp; investment growth calculator. Runs entirely in your browser; no account and no tracking.</p>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <p class="footer-tools">More free tools: <a href="https://pockettip.github.io/subcalc/" rel="noopener">SubCalc</a> · <a href="https://pockettip.github.io/paycalc/" rel="noopener">PayCalc</a></p>
+    <p>For estimates only, not investment, tax or financial advice. © 2026 GrowCalc</p>
+  </div>
+</footer>
+
+<span class="sr-only" id="status-live" role="status" aria-live="polite"></span>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- Config ---------------- */
+
+  // Indicative conversion rates, priced in USD (1 USD = ...). Update if needed.
+  var RATES = { USD: 1, GBP: 0.79, EUR: 0.92, KRW: 1380 };
+  var CURRENCIES = {
+    USD: { symbol: '$', label: 'US Dollar', decimals: 2 },
+    GBP: { symbol: '£', label: 'British Pound', decimals: 2 },
+    EUR: { symbol: '€', label: 'Euro', decimals: 2 },
+    KRW: { symbol: '₩', label: 'Korean Won', decimals: 0 }
+  };
+
+  var FREQ = {
+    daily:     { n: 365, label: 'Daily',     short: 'daily' },
+    monthly:   { n: 12,  label: 'Monthly',   short: 'monthly' },
+    quarterly: { n: 4,   label: 'Quarterly', short: 'quarterly' },
+    annually:  { n: 1,   label: 'Annually',  short: 'annually' }
+  };
+  var FREQ_CODE = { daily: 'd', monthly: 'm', quarterly: 'q', annually: 'a' };
+  var FREQ_FROM_CODE = { d: 'daily', m: 'monthly', q: 'quarterly', a: 'annually' };
+
+  var KEYS = ['principal', 'monthly', 'rate', 'years', 'inflation'];
+  var STORAGE_KEY = 'growcalc.v1';
+
+  var DEFAULTS = {
+    currency: 'USD',
+    principal: 10000,
+    monthly: 300,
+    rate: 8,
+    years: 20,
+    freq: 'monthly',
+    timing: 'end',
+    inflationOn: true,
+    inflation: 2.5
+  };
+
+  var LIMITS = {
+    principal: [0, 1e12],
+    monthly: [0, 1e9],
+    rate: [0, 30],
+    years: [1, 50],
+    inflation: [0, 20]
+  };
+
+  // Slider ranges. Principal and monthly sliders depend on the currency;
+  // a typed value outside the slider range is still accepted (the slider pins at its max).
+  var SIDE_SLIDERS = {
+    principal: { USD: [100000, 500],    GBP: [100000, 500],    EUR: [100000, 500],    KRW: [100000000, 500000] },
+    monthly:   { USD: [5000, 25],       GBP: [5000, 25],       EUR: [5000, 25],       KRW: [5000000, 25000] }
+  };
+  var FIXED_SLIDERS = {
+    rate:      { min: 0, max: 15, step: 0.1 },
+    years:     { min: 1, max: 50, step: 1 },
+    inflation: { min: 0, max: 10, step: 0.1 }
+  };
+
+  var USD_PRESETS = [
+    { id: 'emergency',  name: 'Emergency Fund',      meta: 'HYSA · 4.5% · 3 yr',  principal: 2000,  monthly: 200, rate: 4.5, years: 3,  icon: 'shield' },
+    { id: 'sp500',      name: 'S&P 500 Avg',         meta: '8% · 20 yr',          principal: 10000, monthly: 300, rate: 8,   years: 20, icon: 'trend' },
+    { id: 'balanced',   name: 'Balanced Portfolio',  meta: '6.5% · 15 yr',        principal: 10000, monthly: 250, rate: 6.5, years: 15, icon: 'pie' },
+    { id: 'aggressive', name: 'Aggressive Growth',   meta: '10% · 25 yr',         principal: 5000,  monthly: 300, rate: 10,  years: 25, icon: 'bolt' },
+    { id: 'retirement', name: 'Retirement Nest Egg', meta: '7% · 30 yr',          principal: 25000, monthly: 500, rate: 7,   years: 30, icon: 'umbrella' }
+  ];
+  var KRW_AMOUNTS = [
+    [3000000, 300000], [15000000, 500000], [15000000, 400000], [8000000, 500000], [30000000, 700000]
+  ];
+  function buildPresets(){
+    var out = { USD: USD_PRESETS, GBP: USD_PRESETS, EUR: USD_PRESETS, KRW: [] };
+    out.KRW = USD_PRESETS.map(function(p, i){
+      var q = {};
+      for (var k in p) q[k] = p[k];
+      q.principal = KRW_AMOUNTS[i][0];
+      q.monthly = KRW_AMOUNTS[i][1];
+      return q;
+    });
+    return out;
+  }
+  var PRESETS = buildPresets();
+
+  var ICONS = {
+    shield:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6l7-3z"/></svg>',
+    trend:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3L20 7"/><path d="M15 7h5v5"/></svg>',
+    pie:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6.5 5.5"/></svg>',
+    bolt:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.8L5.8 13.4H11l-1 7.8 7.4-10.8H12l1-7.6z"/></svg>',
+    umbrella: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5a8.5 8.5 0 0117 0z"/><path d="M12 11.5v6.5a2 2 0 004 0"/></svg>',
+    check:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'
+  };
+
+  /* ---------------- Elements ---------------- */
+
+  function $(sel){ return document.querySelector(sel); }
+  function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  var el = {
+    currencySeg: $('#currency-seg'),
+    presets: $('#presets'),
+    shareBtn: $('#share-btn'),
+    resetBtn: $('#reset-btn'),
+    detailsCount: $('#details-count'),
+    freqSeg: $('#freq-seg'),
+    freqNote: $('#freq-note'),
+    timingSeg: $('#timing-seg'),
+    inflationCheck: $('#s-inflation'),
+    inflationGrid: $('#inflation-grid'),
+    inflationNote: $('#inflation-note'),
+    dashBadge: $('#dash-badge'),
+    finalBalance: $('#final-balance'),
+    finalSub: $('#final-sub'),
+    statPrincipal: $('#stat-principal'),
+    statPrincipalNote: $('#stat-principal-note'),
+    statInterest: $('#stat-interest'),
+    statInterestNote: $('#stat-interest-note'),
+    statReal: $('#stat-real'),
+    statRealNote: $('#stat-real-note'),
+    statApy: $('#stat-apy'),
+    statApyNote: $('#stat-apy-note'),
+    chartWrap: $('#chart-wrap'),
+    chart: $('#chart'),
+    chartTip: $('#chart-tip'),
+    lgInitPct: $('#lg-init-pct'),
+    lgInitAmt: $('#lg-init-amt'),
+    lgConPct: $('#lg-con-pct'),
+    lgConAmt: $('#lg-con-amt'),
+    lgIntPct: $('#lg-int-pct'),
+    lgIntAmt: $('#lg-int-amt'),
+    schedHint: $('#sched-hint'),
+    schedToggle: $('#sched-toggle'),
+    schedBody: $('#sched-body'),
+    schedTbody: $('#sched-tbody'),
+    schedTfoot: $('#sched-tfoot'),
+    csvCopyBtn: $('#csv-copy-btn'),
+    csvDlBtn: $('#csv-dl-btn'),
+    statusLive: $('#status-live')
+  };
+
+  var fieldInputs = {}, fieldSliders = {};
+  KEYS.forEach(function(k){
+    fieldInputs[k] = document.getElementById('f-' + k);
+    fieldSliders[k] = document.getElementById('sl-' + k);
+  });
+
+  /* ---------------- Helpers ---------------- */
+
+  function has(obj, key){ return Object.prototype.hasOwnProperty.call(obj, key); }
+  function num(v, fallback){
+    var n = Number(v);
+    return isFinite(n) ? n : fallback;
+  }
+  function clamp(n, min, max){ return Math.min(max, Math.max(min, n)); }
+  function roundTo(n, d){
+    var p = Math.pow(10, d);
+    return Math.round(n * p) / p;
+  }
+  function parseNum(str){
+    if (typeof str !== 'string') return NaN;
+    var cleaned = str.replace(/[,\s]/g, '');
+    if (cleaned === '' || cleaned === '.' || cleaned === '-') return NaN;
+    var n = Number(cleaned);
+    return isFinite(n) ? n : NaN;
+  }
+  function extend(a, b){
+    for (var k in b) if (has(b, k)) a[k] = b[k];
+    return a;
+  }
+  function groupDigits(intStr){
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  // Integer minor units (cents for USD/GBP/EUR, won for KRW) -> "$1,234.56"
+  function fmtUnits(u, cur){
+    var c = CURRENCIES[cur];
+    var neg = u < 0;
+    u = Math.abs(Math.round(u));
+    var p = Math.pow(10, c.decimals);
+    var whole = Math.floor(u / p), frac = u - whole * p;
+    var s = groupDigits(String(whole));
+    if (c.decimals > 0) {
+      var fs = String(frac);
+      while (fs.length < c.decimals) fs = '0' + fs;
+      s += '.' + fs;
+    }
+    return (neg ? '-' : '') + c.symbol + s;
+  }
+  function toUnits(x, cur){
+    return Math.round(x * Math.pow(10, CURRENCIES[cur].decimals));
+  }
+  function fmtMoney(v, cur){
+    if (!isFinite(v)) v = 0;
+    return fmtUnits(toUnits(v, cur), cur);
+  }
+  // comma-grouped plain number for inputs (no currency symbol)
+  function fmtInputMoney(v, cur){
+    var d = CURRENCIES[cur].decimals;
+    var u = Math.round(v * Math.pow(10, d));
+    var p = Math.pow(10, d);
+    var whole = Math.floor(u / p), frac = u - whole * p;
+    var s = groupDigits(String(whole));
+    if (d > 0 && frac > 0) {
+      var fs = String(frac);
+      while (fs.length < d) fs = '0' + fs;
+      fs = fs.replace(/0+$/, '');
+      if (fs) s += '.' + fs;
+    }
+    return s;
+  }
+  function fmtDec(n, maxD){
+    if (!isFinite(n)) return '0';
+    var r = Math.round(n * Math.pow(10, maxD)) / Math.pow(10, maxD);
+    return String(r);
+  }
+  function fmtPct(share){
+    if (!isFinite(share) || share <= 0) return '0%';
+    if (share >= 0.9995) return '100%';
+    return (share * 100).toFixed(1) + '%';
+  }
+  function trimNum(v){
+    return String(Math.round(v * 1e4) / 1e4);
+  }
+  function fmtCompact(v, cur){
+    var sym = CURRENCIES[cur].symbol;
+    if (!isFinite(v) || v <= 0) return sym + '0';
+    var a = Math.abs(v);
+    var units = [['T', 1e12], ['B', 1e9], ['M', 1e6], ['k', 1e3]];
+    for (var i = 0; i < units.length; i++) {
+      if (a >= units[i][1]) {
+        var n = a / units[i][1];
+        var s = n >= 100 ? String(Math.round(n)) : String(Math.round(n * 10) / 10);
+        var parts = s.split('.');
+        return sym + groupDigits(parts[0]) + (parts.length > 1 ? '.' + parts[1] : '') + units[i][0];
+      }
+    }
+    return sym + Math.round(a);
+  }
+  function toggleLong(node, text, limit){
+    node.classList.toggle('is-long', text.length > limit);
+  }
+  function setLive(msg){ if (el.statusLive) el.statusLive.textContent = msg; }
+
+  function sanitize(raw){
+    var r = (raw && typeof raw === 'object') ? raw : {};
+    var s = {};
+    s.currency = has(CURRENCIES, r.currency) ? r.currency : DEFAULTS.currency;
+    var cur = s.currency;
+    var d = CURRENCIES[cur].decimals;
+    s.principal = roundTo(clamp(num(r.principal, DEFAULTS.principal), LIMITS.principal[0], LIMITS.principal[1]), d);
+    s.monthly = roundTo(clamp(num(r.monthly, DEFAULTS.monthly), LIMITS.monthly[0], LIMITS.monthly[1]), d);
+    s.rate = roundTo(clamp(num(r.rate, DEFAULTS.rate), LIMITS.rate[0], LIMITS.rate[1]), 4);
+    s.years = Math.round(clamp(num(r.years, DEFAULTS.years), LIMITS.years[0], LIMITS.years[1]));
+    s.freq = has(FREQ, r.freq) ? r.freq : DEFAULTS.freq;
+    s.timing = (r.timing === 'beginning') ? 'beginning' : 'end';
+    s.inflationOn = (r.inflationOn === undefined) ? DEFAULTS.inflationOn : !!r.inflationOn;
+    s.inflation = roundTo(clamp(num(r.inflation, DEFAULTS.inflation), LIMITS.inflation[0], LIMITS.inflation[1]), 4);
+    return s;
+  }
+
+  /* ---------------- Calculation ---------------- */
+
+  // Monthly contribution model:
+  //   effective monthly rate  m = (1 + r/n)^(n/12) - 1   (n = 365 / 12 / 4 / 1)
+  //   end of month:        B <- B*(1+m) + c
+  //   beginning of month:  B <- (B + c)*(1+m)
+  // For a single lump sum this equals P*(1 + r/n)^(n*t) exactly.
+  function calc(s){
+    var n = FREQ[s.freq].n;
+    var r = s.rate / 100;
+    var base = 1 + r / n;
+    var m = Math.pow(base, n / 12) - 1;
+    var apy = Math.pow(base, n) - 1;
+    var months = s.years * 12;
+    var P = s.principal, c = s.monthly;
+    var begin = s.timing === 'beginning';
+    var bal = P;
+    var rows = [];
+    for (var y = 1; y <= s.years; y++) {
+      var start = bal;
+      for (var k = 0; k < 12; k++) {
+        if (begin) bal = (bal + c) * (1 + m);
+        else bal = bal * (1 + m) + c;
+      }
+      var contrib = c * 12;
+      rows.push({ y: y, start: start, contrib: contrib, interest: bal - start - contrib, end: bal });
+    }
+    var final = bal;
+    var totalContrib = c * months;
+    var totalPrincipal = P + totalContrib;
+    var totalInterest = final - totalPrincipal;
+    var real = s.inflationOn ? final / Math.pow(1 + s.inflation / 100, s.years) : null;
+    return {
+      m: m, apy: apy, months: months, rows: rows,
+      final: final, totalContrib: totalContrib, totalPrincipal: totalPrincipal,
+      totalInterest: totalInterest, real: real,
+      initShare: final > 0 ? P / final : 0,
+      conShare: final > 0 ? totalContrib / final : 0,
+      intShare: final > 0 ? totalInterest / final : 0
+    };
+  }
+
+  /* ---------------- State ---------------- */
+
+  var state;
+  var lastCalc = null;
+  var typing = null; // key of the text field currently being edited (never overwritten mid-edit)
+
+  function loadStored(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) return sanitize(JSON.parse(raw));
+    } catch (e) {}
+    return sanitize(DEFAULTS);
+  }
+  function saveState(){
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function readQuery(){
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
+    var keys = ['cur', 'p', 'c', 'r', 'y', 'fq', 'tm', 'inf', 'ir'];
+    var any = false;
+    keys.forEach(function(k){ if (q.has(k)) any = true; });
+    if (!any) return null;
+    var o = {};
+    if (q.has('cur')) o.currency = String(q.get('cur')).toUpperCase();
+    if (q.has('p')) o.principal = parseNum(q.get('p'));
+    if (q.has('c')) o.monthly = parseNum(q.get('c'));
+    if (q.has('r')) o.rate = parseNum(q.get('r'));
+    if (q.has('y')) o.years = parseNum(q.get('y'));
+    if (q.has('fq')) o.freq = FREQ_FROM_CODE[String(q.get('fq')).toLowerCase()];
+    if (q.has('tm')) o.timing = String(q.get('tm')).toLowerCase() === 'b' ? 'beginning' : 'end';
+    if (q.has('inf')) o.inflationOn = (q.get('inf') === '1' || q.get('inf') === 'true');
+    if (q.has('ir')) o.inflation = parseNum(q.get('ir'));
+    return o;
+  }
+  function buildQuery(){
+    return [
+      'cur=' + state.currency,
+      'p=' + trimNum(state.principal),
+      'c=' + trimNum(state.monthly),
+      'r=' + trimNum(state.rate),
+      'y=' + state.years,
+      'fq=' + FREQ_CODE[state.freq],
+      'tm=' + (state.timing === 'beginning' ? 'b' : 'e'),
+      'inf=' + (state.inflationOn ? '1' : '0'),
+      'ir=' + trimNum(state.inflation)
+    ].join('&');
+  }
+  function shareUrl(){
+    return window.location.href.split('#')[0].split('?')[0] + '?' + buildQuery();
+  }
+
+  /* ---------------- Controls sync ---------------- */
+
+  function sliderRange(key){
+    if (has(SIDE_SLIDERS, key)) {
+      var pair = SIDE_SLIDERS[key][state.currency];
+      return { min: 0, max: pair[0], step: pair[1] };
+    }
+    return FIXED_SLIDERS[key];
+  }
+
+  function inputDisplay(key){
+    var cur = state.currency;
+    if (key === 'principal' || key === 'monthly') return fmtInputMoney(state[key], cur);
+    if (key === 'years') return String(state.years);
+    return fmtDec(state[key], 2);
+  }
+
+  function syncControls(){
+    var cur = state.currency;
+    $all('#currency-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-currency') === cur ? 'true' : 'false');
+    });
+    $all('[data-cur-symbol]').forEach(function(span){
+      span.textContent = CURRENCIES[cur].symbol;
+    });
+    $all('#freq-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-freq') === state.freq ? 'true' : 'false');
+    });
+    $all('#timing-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-timing') === state.timing ? 'true' : 'false');
+    });
+    el.inflationCheck.checked = state.inflationOn;
+    el.inflationGrid.hidden = !state.inflationOn;
+    el.inflationNote.hidden = !state.inflationOn;
+
+    KEYS.forEach(function(key){
+      var input = fieldInputs[key], sl = fieldSliders[key];
+      if (typing !== key) input.value = inputDisplay(key);
+      var r = sliderRange(key);
+      sl.min = r.min; sl.max = r.max; sl.step = r.step;
+      sl.value = clamp(state[key], r.min, r.max);
+      var pct = r.max > r.min ? ((Number(sl.value) - r.min) / (r.max - r.min)) * 100 : 0;
+      sl.style.setProperty('--p', pct.toFixed(2) + '%');
+      sl.setAttribute('aria-valuetext', inputDisplay(key));
+    });
+  }
+
+  /* ---------------- Presets ---------------- */
+
+  var presetButtons = [];
+  function buildPresetsDom(){
+    var list = PRESETS[state.currency] || [];
+    el.presets.innerHTML = '';
+    presetButtons = [];
+    list.forEach(function(p){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('data-preset', p.id);
+      btn.title = p.name + ' — ' + p.meta;
+      btn.innerHTML = '<span class="preset-ic">' + (ICONS[p.icon] || ICONS.trend) + '</span>' +
+        '<span class="preset-body"><span class="preset-name">' + p.name + '</span><span class="preset-meta">' + p.meta + '</span></span>';
+      btn.addEventListener('click', function(){
+        state.principal = p.principal;
+        state.monthly = p.monthly;
+        state.rate = p.rate;
+        state.years = p.years;
+        typing = null;
+        saveState();
+        renderAll();
+        setLive('Preset applied: ' + p.name);
+      });
+      el.presets.appendChild(btn);
+      presetButtons.push({ btn: btn, preset: p });
+    });
+  }
+  function updatePresetsActive(){
+    presetButtons.forEach(function(item){
+      var p = item.preset;
+      var active = state.years === p.years &&
+        Math.abs(state.rate - p.rate) < 1e-9 &&
+        Math.abs(state.principal - p.principal) < 0.005 &&
+        Math.abs(state.monthly - p.monthly) < 0.005;
+      item.btn.classList.toggle('is-active', active);
+      item.btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var ic = item.btn.querySelector('.preset-ic');
+      if (ic) ic.innerHTML = active ? ICONS.check : (ICONS[p.icon] || ICONS.trend);
+    });
+  }
+  function rebuildPresetsForCurrency(){
+    buildPresetsDom();
+    updatePresetsActive();
+  }
+
+  /* ---------------- Chart ---------------- */
+
+  var chartGeo = null;
+  var chartFocus = null;
+  var chartState = { idx: null, pinned: false };
+
+  function niceAxis(max){
+    if (!(max > 0)) return { top: 4, step: 1, count: 4 };
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var f = raw / mag;
+    var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    var step = nf * mag;
+    var count = Math.ceil(max / step - 1e-9);
+    if (count < 1) count = 1;
+    return { top: step * count, step: step, count: count };
+  }
+
+  function drawChart(c){
+    var W = Math.max(260, Math.round(el.chartWrap.clientWidth || 440));
+    var H = W < 380 ? 206 : 240;
+    var padL = W < 380 ? 46 : 54, padR = 10, padT = 10, padB = 26;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var N = state.years;
+    var axis = niceAxis(c.final);
+    var X = function(y){ return padL + plotW * (y / N); };
+    var Y = function(v){ return padT + plotH * (1 - (axis.top > 0 ? v / axis.top : 0)); };
+    var base = padT + plotH;
+    var cur = state.currency;
+
+    var b1 = [], b2 = [], b3 = [];
+    for (var y = 0; y <= N; y++) {
+      var end = y === 0 ? state.principal : c.rows[y - 1].end;
+      b1.push(state.principal);
+      b2.push(state.principal + state.monthly * 12 * y);
+      b3.push(end);
+    }
+
+    function stackPath(lower, upper){
+      var d = 'M' + X(0).toFixed(1) + ' ' + Y(lower[0]).toFixed(1);
+      for (var i = 1; i <= N; i++) d += 'L' + X(i).toFixed(1) + ' ' + Y(lower[i]).toFixed(1);
+      for (var j = N; j >= 0; j--) d += 'L' + X(j).toFixed(1) + ' ' + Y(upper[j]).toFixed(1);
+      return d + 'Z';
+    }
+    function linePath(vals){
+      var d = 'M' + X(0).toFixed(1) + ' ' + Y(vals[0]).toFixed(1);
+      for (var i = 1; i <= N; i++) d += 'L' + X(i).toFixed(1) + ' ' + Y(vals[i]).toFixed(1);
+      return d;
+    }
+
+    var svg = '';
+    // horizontal grid + y labels
+    for (var g = 0; g <= axis.count; g++) {
+      var gv = axis.step * g;
+      var gy = Y(gv).toFixed(1);
+      svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + gy + '" y2="' + gy + '" stroke="' + (g === 0 ? '#cbd5e1' : '#e2e8f0') + '"' + (g === 0 ? '' : ' stroke-dasharray="3 3"') + ' stroke-width="1"/>';
+      svg += '<text x="' + (padL - 6) + '" y="' + gy + '" text-anchor="end" dominant-baseline="middle" font-size="10.5" fill="#94a3b8">' + fmtCompact(gv, cur) + '</text>';
+    }
+    // x ticks
+    var xstep = Math.max(1, Math.round(N / 5));
+    var xticks = [0];
+    for (var tt = xstep; tt < N; tt += xstep) {
+      if (N - tt >= xstep * 0.55) xticks.push(tt);
+    }
+    if (N > 0) xticks.push(N);
+    xticks.forEach(function(yv){
+      var xv = X(yv);
+      svg += '<line x1="' + xv.toFixed(1) + '" x2="' + xv.toFixed(1) + '" y1="' + base + '" y2="' + (base + 4) + '" stroke="#cbd5e1" stroke-width="1"/>';
+      var anchor = yv === 0 ? 'start' : (yv === N ? 'end' : 'middle');
+      svg += '<text x="' + xv.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="10.5" fill="#94a3b8">' + yv + (yv === N ? ' yr' : '') + '</text>';
+    });
+    // stacked areas
+    var zeros = [];
+    for (var z = 0; z <= N; z++) zeros.push(0);
+    svg += '<path d="' + stackPath(zeros, b1) + '" fill="#94a3b8"/>';
+    svg += '<path d="' + stackPath(b1, b2) + '" fill="#34d399"/>';
+    svg += '<path d="' + stackPath(b2, b3) + '" fill="#6366f1"/>';
+    svg += '<path d="' + linePath(b3) + '" fill="none" stroke="#4338ca" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>';
+    // focus overlay (hover guide)
+    svg += '<g id="ch-focus" style="display:none">' +
+      '<line id="ch-line" x1="0" x2="0" y1="' + padT + '" y2="' + base + '" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>' +
+      '<circle id="ch-d1" r="4" fill="#94a3b8" stroke="#fff" stroke-width="1.6"/>' +
+      '<circle id="ch-d2" r="4" fill="#34d399" stroke="#fff" stroke-width="1.6"/>' +
+      '<circle id="ch-d3" r="4.5" fill="#6366f1" stroke="#fff" stroke-width="1.6"/>' +
+      '</g>';
+
+    el.chart.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    el.chart.setAttribute('width', W);
+    el.chart.setAttribute('height', H);
+    el.chart.innerHTML = svg;
+
+    chartGeo = { W: W, H: H, padL: padL, padR: padR, padT: padT, padB: padB, plotW: plotW, plotH: plotH, base: base, N: N, X: X, Y: Y, b1: b1, b2: b2, b3: b3 };
+    chartFocus = {
+      group: el.chart.querySelector('#ch-focus'),
+      line: el.chart.querySelector('#ch-line'),
+      d1: el.chart.querySelector('#ch-d1'),
+      d2: el.chart.querySelector('#ch-d2'),
+      d3: el.chart.querySelector('#ch-d3')
+    };
+
+    if (chartState.pinned && chartState.idx !== null) {
+      showTip(clamp(chartState.idx, 0, N));
+    } else {
+      hideTip();
+    }
+  }
+
+  function placeDot(node, x, y){
+    node.setAttribute('cx', x.toFixed(1));
+    node.setAttribute('cy', y.toFixed(1));
+  }
+
+  function showTip(yi){
+    if (!chartGeo || !chartFocus || !lastCalc) return;
+    var g = chartGeo, N = g.N, cur = state.currency;
+    yi = clamp(yi, 0, N);
+    chartState.idx = yi;
+    var x = g.X(yi);
+    chartFocus.group.style.display = '';
+    chartFocus.line.setAttribute('x1', x.toFixed(1));
+    chartFocus.line.setAttribute('x2', x.toFixed(1));
+    placeDot(chartFocus.d1, x, g.Y(g.b1[yi]));
+    placeDot(chartFocus.d2, x, g.Y(g.b2[yi]));
+    placeDot(chartFocus.d3, x, g.Y(g.b3[yi]));
+
+    var end = yi === 0 ? state.principal : lastCalc.rows[yi - 1].end;
+    var initP = state.principal;
+    var con = state.monthly * 12 * yi;
+    var inter = end - initP - con;
+    var html = '<div class="tip-head">' + (yi === 0 ? 'Starting point' : 'Year ' + yi) + '</div>' +
+      '<div class="tip-row"><span>Ending balance</span><strong>' + fmtMoney(end, cur) + '</strong></div>' +
+      '<div class="tip-row"><span>Initial principal</span><span>' + fmtMoney(initP, cur) + '</span></div>' +
+      '<div class="tip-row"><span>Contributions</span><span>' + fmtMoney(con, cur) + '</span></div>' +
+      '<div class="tip-row"><span>Compound interest</span><span>' + fmtMoney(inter, cur) + '</span></div>';
+    if (state.inflationOn && yi > 0) {
+      var realY = end / Math.pow(1 + state.inflation / 100, yi);
+      html += '<div class="tip-row is-real"><span>In today\'s money</span><span>' + fmtMoney(realY, cur) + '</span></div>';
+    }
+    el.chartTip.innerHTML = html;
+    el.chartTip.hidden = false;
+    el.chartTip.style.left = x.toFixed(1) + 'px';
+    el.chartTip.style.transform = (x > g.W * 0.52) ? 'translateX(calc(-100% - 10px))' : 'translateX(10px)';
+  }
+
+  function hideTip(){
+    if (chartFocus && chartFocus.group) chartFocus.group.style.display = 'none';
+    el.chartTip.hidden = true;
+    chartState.idx = null;
+  }
+
+  function yearFromPointer(e){
+    if (!chartGeo) return null;
+    var rect = el.chart.getBoundingClientRect();
+    if (!rect.width) return null;
+    var px = (e.clientX - rect.left) * (chartGeo.W / rect.width);
+    var yi = Math.round((px - chartGeo.padL) / chartGeo.plotW * chartGeo.N);
+    return clamp(yi, 0, chartGeo.N);
+  }
+
+  /* ---------------- Schedule / CSV ---------------- */
+
+  var scheduleOpen = false;
+
+  function scheduleUnits(c){
+    var cur = state.currency;
+    var p = Math.pow(10, CURRENCIES[cur].decimals);
+    var out = [];
+    var sumC = 0, sumI = 0;
+    c.rows.forEach(function(r){
+      var S = Math.round(r.start * p), E = Math.round(r.end * p), C = Math.round(r.contrib * p);
+      var I = E - S - C;
+      sumC += C; sumI += I;
+      out.push({ y: r.y, S: S, C: C, I: I, E: E });
+    });
+    var P0 = Math.round(state.principal * p);
+    var finalE = Math.round(c.final * p);
+    return { rows: out, P0: P0, sumC: sumC, sumI: sumI, finalE: finalE, p: p };
+  }
+
+  function renderSchedule(c){
+    el.schedHint.textContent = 'Year 1 to ' + state.years + ' — starting balance, contributions, interest earned and ending balance for every year. Copy or download the whole table as CSV at any time.';
+    if (!scheduleOpen) return;
+    var cur = state.currency;
+    var u = scheduleUnits(c);
+    var html = '';
+    u.rows.forEach(function(r){
+      html += '<tr><td>' + r.y + '</td><td>' + fmtUnits(r.S, cur) + '</td><td>' + fmtUnits(r.C, cur) + '</td><td>' + fmtUnits(r.I, cur) + '</td><td>' + fmtUnits(r.E, cur) + '</td></tr>';
+    });
+    el.schedTbody.innerHTML = html;
+    el.schedTfoot.innerHTML = '<tr><td>Total</td><td>' + fmtUnits(u.P0, cur) + '</td><td>' + fmtUnits(u.sumC, cur) + '</td><td>' + fmtUnits(u.finalE - u.P0 - u.sumC, cur) + '</td><td>' + fmtUnits(u.finalE, cur) + '</td></tr>';
+  }
+
+  function buildCsv(c){
+    var cur = state.currency;
+    var d = CURRENCIES[cur].decimals;
+    var u = scheduleUnits(c);
+    function cell(units){
+      var p = u.p;
+      var neg = units < 0;
+      units = Math.abs(units);
+      var whole = Math.floor(units / p), frac = units - whole * p;
+      var s = String(whole);
+      if (d > 0) {
+        var fs = String(frac);
+        while (fs.length < d) fs = '0' + fs;
+        s += '.' + fs;
+      }
+      return (neg ? '-' : '') + s;
+    }
+    var lines = ['Year,Starting Balance,Contributions,Interest,Ending Balance'];
+    u.rows.forEach(function(r){
+      lines.push([r.y, cell(r.S), cell(r.C), cell(r.I), cell(r.E)].join(','));
+    });
+    lines.push(['Total', cell(u.P0), cell(u.sumC), cell(u.finalE - u.P0 - u.sumC), cell(u.finalE)].join(','));
+    return lines.join('\n');
+  }
+
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done(!!ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  var flashTimers = {};
+  function flashButton(btn, okText, ok, fallbackText){
+    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+    var base = btn.getAttribute('data-label');
+    btn.textContent = ok ? okText : 'Copy failed';
+    btn.classList.toggle('is-ok', !!ok);
+    clearTimeout(flashTimers[btn.id]);
+    flashTimers[btn.id] = setTimeout(function(){
+      btn.textContent = base;
+      btn.classList.remove('is-ok');
+    }, 1800);
+  }
+
+  /* ---------------- Render ---------------- */
+
+  function renderAll(){
+    var c = calc(state);
+    lastCalc = c;
+    var cur = state.currency;
+    var P = state.principal, mon = state.monthly;
+
+    syncControls();
+    updatePresetsActive();
+
+    /* --- input hints --- */
+    el.detailsCount.textContent = state.years + ' yr · ' + c.months + ' months';
+
+    if (state.rate <= 0) {
+      el.freqNote.innerHTML = 'No interest — the balance is just your initial principal plus contributions.';
+    } else {
+      var mPct = fmtDec(c.m * 100, 4) + '%';
+      var apyPct = (c.apy * 100).toFixed(2) + '%';
+      if (state.freq === 'monthly') {
+        el.freqNote.innerHTML = 'Monthly compounding — ' + fmtDec(state.rate, 4) + '% ÷ 12 = <strong>' + mPct + '</strong> a month. Effective annual yield: <strong>' + apyPct + '</strong>.';
+      } else {
+        el.freqNote.innerHTML = FREQ[state.freq].label + ' compounding — monthly equivalent <strong>' + mPct + '</strong> from ' + fmtDec(state.rate, 4) + '% a year. Effective annual yield: <strong>' + apyPct + '</strong>.';
+      }
+    }
+
+    /* --- dashboard: final balance --- */
+    var finalText = fmtMoney(c.final, cur);
+    el.finalBalance.textContent = finalText;
+    toggleLong(el.finalBalance, finalText, 13);
+    el.finalSub.innerHTML = 'After ' + state.years + ' year' + (state.years === 1 ? '' : 's') + ' · ' + fmtMoney(P, cur) + ' initial + ' + fmtMoney(mon, cur) + '/mo';
+    el.dashBadge.textContent = cur + ' · ' + FREQ[state.freq].label + ' · ' + state.years + ' yr';
+
+    /* --- dashboard: stats --- */
+    var prinText = fmtMoney(c.totalPrincipal, cur);
+    el.statPrincipal.textContent = prinText;
+    toggleLong(el.statPrincipal, prinText, 11);
+    el.statPrincipalNote.textContent = fmtMoney(P, cur) + ' initial + ' + fmtMoney(c.totalContrib, cur) + ' contributions';
+
+    var intText = fmtMoney(c.totalInterest, cur);
+    el.statInterest.textContent = intText;
+    toggleLong(el.statInterest, intText, 11);
+    el.statInterestNote.textContent = fmtPct(c.intShare) + ' of the final balance';
+
+    if (state.inflationOn && c.real !== null) {
+      var realText = fmtMoney(c.real, cur);
+      el.statReal.textContent = realText;
+      toggleLong(el.statReal, realText, 11);
+      el.statRealNote.textContent = 'at ' + fmtDec(state.inflation, 2) + '% inflation · today\'s money';
+    } else {
+      el.statReal.textContent = '—';
+      el.statReal.classList.remove('is-long');
+      el.statRealNote.textContent = 'Turn on inflation adjustment';
+    }
+
+    var apyText = (isFinite(c.apy) ? c.apy * 100 : 0).toFixed(2) + '%';
+    el.statApy.textContent = apyText;
+    el.statApy.classList.remove('is-long');
+    el.statApyNote.textContent = fmtDec(state.rate, 2) + '% nominal · compounded ' + FREQ[state.freq].short;
+
+    /* --- chart legend --- */
+    el.lgInitPct.textContent = fmtPct(c.initShare);
+    el.lgInitAmt.textContent = fmtMoney(P, cur);
+    el.lgConPct.textContent = fmtPct(c.conShare);
+    el.lgConAmt.textContent = fmtMoney(c.totalContrib, cur);
+    el.lgIntPct.textContent = fmtPct(c.intShare);
+    el.lgIntAmt.textContent = fmtMoney(c.totalInterest, cur);
+
+    drawChart(c);
+    renderSchedule(c);
+  }
+
+  /* ---------------- Input binding ---------------- */
+
+  function decimalsForKey(key){
+    if (key === 'principal' || key === 'monthly') return CURRENCIES[state.currency].decimals;
+    if (key === 'years') return 0;
+    return 4;
+  }
+
+  function setFromField(key, raw){
+    var v = parseNum(raw);
+    if (!isFinite(v)) v = 0;
+    v = clamp(v, LIMITS[key][0], LIMITS[key][1]);
+    if (key === 'years') v = Math.round(v);
+    else v = roundTo(v, decimalsForKey(key));
+    state[key] = v;
+    saveState();
+    renderAll();
+  }
+
+  KEYS.forEach(function(key){
+    var input = fieldInputs[key], sl = fieldSliders[key];
+
+    input.addEventListener('input', function(){
+      typing = key;
+      setFromField(key, input.value);
+    });
+    input.addEventListener('blur', function(){
+      if (typing === key) typing = null;
+      input.value = inputDisplay(key);
+      renderAll();
+    });
+    input.addEventListener('focus', function(){
+      try { input.select(); } catch (e) {}
+    });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+    });
+
+    sl.addEventListener('input', function(){
+      var v = Number(sl.value);
+      if (!isFinite(v)) return;
+      if (key === 'years') v = Math.round(v);
+      else v = roundTo(v, decimalsForKey(key));
+      state[key] = clamp(v, LIMITS[key][0], LIMITS[key][1]);
+      if (typing === key) typing = null;
+      saveState();
+      renderAll();
+    });
+  });
+
+  // Currency
+  el.currencySeg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-currency]') : null;
+    if (!btn) return;
+    var cur = btn.getAttribute('data-currency');
+    if (!has(CURRENCIES, cur) || cur === state.currency) return;
+    var old = state.currency;
+    var usdP = state.principal / RATES[old];
+    var usdM = state.monthly / RATES[old];
+    var d = CURRENCIES[cur].decimals;
+    state.principal = roundTo(usdP * RATES[cur], d);
+    state.monthly = roundTo(usdM * RATES[cur], d);
+    state.currency = cur;
+    typing = null;
+    rebuildPresetsForCurrency();
+    saveState();
+    renderAll();
+  });
+
+  // Compounding frequency
+  el.freqSeg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-freq]') : null;
+    if (!btn) return;
+    var f = btn.getAttribute('data-freq');
+    if (!has(FREQ, f) || f === state.freq) return;
+    state.freq = f;
+    saveState();
+    renderAll();
+  });
+
+  // Contribution timing
+  el.timingSeg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-timing]') : null;
+    if (!btn) return;
+    var t = btn.getAttribute('data-timing') === 'beginning' ? 'beginning' : 'end';
+    if (t === state.timing) return;
+    state.timing = t;
+    saveState();
+    renderAll();
+  });
+
+  // Inflation toggle
+  el.inflationCheck.addEventListener('change', function(){
+    state.inflationOn = !!el.inflationCheck.checked;
+    saveState();
+    renderAll();
+  });
+
+  // Reset
+  el.resetBtn.addEventListener('click', function(){
+    state = sanitize(DEFAULTS);
+    typing = null;
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try {
+      if (window.location.search) window.history.replaceState(null, '', window.location.pathname.split('/').pop() || './');
+    } catch (e) {}
+    rebuildPresetsForCurrency();
+    renderAll();
+    setLive('Reset to defaults');
+  });
+
+  // Share link
+  el.shareBtn.addEventListener('click', function(){
+    var url = shareUrl();
+    el.shareBtn.setAttribute('data-url', url);
+    copyText(url, function(ok){
+      flashButton(el.shareBtn, 'Link copied!', ok);
+      setLive(ok ? 'Shareable link copied' : 'Could not copy the link');
+    });
+  });
+
+  // Schedule toggle
+  el.schedToggle.addEventListener('click', function(){
+    scheduleOpen = !scheduleOpen;
+    el.schedBody.hidden = !scheduleOpen;
+    el.schedToggle.setAttribute('aria-expanded', scheduleOpen ? 'true' : 'false');
+    el.schedToggle.textContent = scheduleOpen ? 'Hide table' : 'Show table';
+    if (lastCalc) renderSchedule(lastCalc);
+  });
+
+  // CSV
+  el.csvCopyBtn.addEventListener('click', function(){
+    if (!lastCalc) return;
+    var csv = buildCsv(lastCalc);
+    el.csvCopyBtn.setAttribute('data-csv', csv);
+    copyText(csv, function(ok){
+      flashButton(el.csvCopyBtn, 'CSV copied!', ok);
+      setLive(ok ? 'CSV copied' : 'Could not copy the CSV');
+    });
+  });
+  el.csvDlBtn.addEventListener('click', function(){
+    if (!lastCalc) return;
+    var csv = buildCsv(lastCalc);
+    try {
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'growcalc-yearly-schedule.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      setLive('CSV download started');
+    } catch (e) {
+      setLive('Download not available');
+    }
+  });
+
+  // Chart interactions
+  el.chartWrap.addEventListener('pointermove', function(e){
+    var yi = yearFromPointer(e);
+    if (yi === null) return;
+    showTip(yi);
+  });
+  el.chartWrap.addEventListener('pointerleave', function(){
+    if (!chartState.pinned) hideTip();
+  });
+  el.chartWrap.addEventListener('click', function(e){
+    var yi = yearFromPointer(e);
+    if (yi === null) return;
+    if (chartState.pinned && chartState.idx === yi) {
+      chartState.pinned = false;
+      hideTip();
+    } else {
+      chartState.pinned = true;
+      showTip(yi);
+    }
+  });
+  el.chartWrap.addEventListener('keydown', function(e){
+    if (!chartGeo) return;
+    var N = chartGeo.N;
+    var current = chartState.idx;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault(); chartState.pinned = true;
+      showTip(current === null ? N : Math.max(0, current - 1));
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault(); chartState.pinned = true;
+      showTip(current === null ? 0 : Math.min(N, current + 1));
+    } else if (e.key === 'Home') { e.preventDefault(); chartState.pinned = true; showTip(0); }
+    else if (e.key === 'End') { e.preventDefault(); chartState.pinned = true; showTip(N); }
+    else if (e.key === 'Escape') { chartState.pinned = false; hideTip(); }
+  });
+  el.chartWrap.addEventListener('blur', function(){
+    if (chartState.pinned) { chartState.pinned = false; hideTip(); }
+  });
+
+  // Redraw the chart when its container changes width
+  var resizeRaf = null;
+  function scheduleChartRedraw(){
+    if (resizeRaf) return;
+    resizeRaf = window.requestAnimationFrame(function(){
+      resizeRaf = null;
+      if (lastCalc) drawChart(lastCalc);
+    });
+  }
+  window.addEventListener('resize', scheduleChartRedraw);
+  if (typeof ResizeObserver !== 'undefined') {
+    var ro = new ResizeObserver(function(){ scheduleChartRedraw(); });
+    ro.observe(el.chartWrap);
+  }
+
+  /* ---------------- Init ---------------- */
+
+  state = loadStored();
+  var fromQuery = readQuery();
+  if (fromQuery) {
+    state = sanitize(extend(extend({}, state), fromQuery));
+    saveState();
+  }
+  rebuildPresetsForCurrency();
+  renderAll();
+
+})();
+</script>
+</body>
+</html>
